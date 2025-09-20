@@ -1,39 +1,28 @@
-import React, { useState } from 'react';
-import { AppBar, Toolbar, Typography, Container, CssBaseline, Paper, ThemeProvider, createTheme } from '@mui/material';
-import Requirements from './components/Requirements';
-import TestCases from './components/TestCases';
-
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1976d2',
-    },
-    background: {
-      default: '#f4f6f8',
-    },
-  },
-});
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from '@mui/material/styles';
+import MainLayout from './components/MainLayout';
+import HomePage from './pages/HomePage';
+import UploadPage from './pages/UploadPage';
+import TestCasesPage from './pages/TestCasesPage';
+import DashboardPage from './pages/DashboardPage';
+import IntegrationsPage from './pages/IntegrationsPage';
+import SettingsPage from './pages/SettingsPage';
+import { theme } from './theme';
 
 function App() {
-  const [testCases, setTestCases] = useState([]);
-  const [loading, setLoading] = useState(false);
-
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6">AI-Powered Test Case Generator</Typography>
-        </Toolbar>
-      </AppBar>
-      <Container component="main" sx={{ mt: 4, mb: 4 }}>
-        <Paper elevation={3} sx={{ p: 3, mb: 3 }}>
-          <Requirements setTestCases={setTestCases} setLoading={setLoading} />
-        </Paper>
-        <Paper elevation={3} sx={{ p: 3 }}>
-          <TestCases testCases={testCases} loading={loading} />
-        </Paper>
-      </Container>
+      <MainLayout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/upload" element={<UploadPage />} />
+          <Route path="/test-cases" element={<TestCasesPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/integrations" element={<IntegrationsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+        </Routes>
+      </MainLayout>
     </ThemeProvider>
   );
 }

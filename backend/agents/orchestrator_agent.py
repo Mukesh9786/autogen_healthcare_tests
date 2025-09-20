@@ -12,9 +12,26 @@ class OrchestratorAgent:
 
     def generate_test_cases_from_text(self, text: str, regulations: list[str]) -> list[dict]:
         """
-        Orchestrates the process of generating test cases from text.
+        Orchestrates the multi-agent process of generating test cases from text.
+        1. Analyzes text to find requirements.
+        2. Generates test cases for those requirements.
+        3. Maps the generated test cases to compliance standards.
         """
+        print("Orchestrator: Starting analysis...")
         requirements = self.analysis_agent.analyze(text)
-        enriched_requirements = self.compliance_agent.enrich_with_compliance(requirements, regulations)
-        test_cases = self.generation_agent.generate_test_cases(enriched_requirements)
-        return test_cases
+        if not requirements:
+            return []
+
+        # The generation agent expects a dictionary, so we convert the list.
+        requirements_dict = {req: {} for req in requirements}
+
+        print("Orchestrator: Starting test case generation...")
+        test_cases = self.generation_agent.generate_test_cases(requirements_dict)
+        if not test_cases:
+            return []
+
+        print("Orchestrator: Starting compliance mapping...")
+        final_test_cases = self.compliance_agent.map_compliance(test_cases, regulations)
+        
+        print("Orchestrator: Process complete.")
+        return final_test_cases

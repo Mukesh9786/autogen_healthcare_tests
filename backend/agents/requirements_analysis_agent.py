@@ -1,23 +1,39 @@
-import re
+import os
+import json
+import google.generativeai as genai
 
 class RequirementsAnalysisAgent:
+    def __init__(self):
+        self.model = genai.GenerativeModel('gemini-pro')
+
     def analyze(self, text: str) -> list[str]:
         """
-        Analyzes the text to extract requirements.
-        This is a simple implementation that splits the text by newlines
-        and filters out empty lines.
-        A more advanced implementation would use NLP to identify requirements.
+        Analyzes the text to extract requirements using a generative AI model.
         """
-        # Simple example: split by lines and look for patterns like "The system shall..."
-        potential_requirements = re.split(r'\n+', text)
-        
-        requirements = [
-            req.strip() for req in potential_requirements 
-            if req.strip() and ("shall" in req.lower() or "must" in req.lower())
-        ]
-        
-        # If no specific patterns found, return all non-empty lines
-        if not requirements:
-            requirements = [line.strip() for line in potential_requirements if line.strip()]
-            
-        return requirements
+        try:
+            prompt = f"""
+            As a senior business analyst, please analyze the following text and extract all the distinct software requirements.
+
+            Text: "{text}"
+
+            Your response MUST be a valid JSON object. The JSON object should contain a single key named "requirements", which is a list of strings. Each string in the list should be a single, complete requirement.
+
+            Example Response:
+            {{
+              "requirements": [
+                "The system shall allow users to log in with a valid username and password.",
+                "The system must provide an audit trail of all user actions."
+              ]
+            }}
+            """
+
+            response = self.model.generate_content(prompt)
+            cleaned_response = response.text.strip().replace('```json', '').replace('```', '')
+            result = json.loads(cleaned_response)
+            return result.get("requirements", [])
+
+        except Exception as e:
+            print(f"Error in RequirementsAnalysisAgent: {e}")
+            # Fallback to a simple split if AI fails
+            return [line.strip() for line in text.split('\n') if line.strip()]
+
