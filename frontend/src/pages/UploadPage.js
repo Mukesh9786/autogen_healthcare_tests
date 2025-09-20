@@ -51,7 +51,7 @@ export default function UploadPage() {
     navigate('/test-cases', { state: { loading: true } });
 
     try {
-      const response = await axios.post('http://localhost:8000/api/generate-test-cases', formData, {
+      const response = await axios.post('/api/generate-test-cases', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

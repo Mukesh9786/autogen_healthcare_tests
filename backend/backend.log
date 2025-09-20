@@ -1,0 +1,58 @@
+INFO:     Started server process [3224]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51036 - "GET /?authuser=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51036 - "GET /static/js/main.b6668c93.js HTTP/1.1" 200 OK
+Successfully parsed file: Ai, Agents.pdf
+Orchestrator: Starting analysis...
+Error in RequirementsAnalysisAgent: 403 Request had insufficient authentication scopes. [reason: "ACCESS_TOKEN_SCOPE_INSUFFICIENT"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+metadata {
+  key: "method"
+  value: "google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent"
+}
+]
+Orchestrator: Starting test case generation...
+Error in TestCaseGenerationAgent: 403 Request had insufficient authentication scopes. [reason: "ACCESS_TOKEN_SCOPE_INSUFFICIENT"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+metadata {
+  key: "method"
+  value: "google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent"
+}
+]
+INFO:     127.0.0.1:53468 - "POST /api/generate-test-cases HTTP/1.1" 200 OK
+Successfully parsed file: research resume.pdf
+Orchestrator: Starting analysis...
+Error in RequirementsAnalysisAgent: 403 Request had insufficient authentication scopes. [reason: "ACCESS_TOKEN_SCOPE_INSUFFICIENT"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+metadata {
+  key: "method"
+  value: "google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent"
+}
+]
+Orchestrator: Starting test case generation...
+Error in TestCaseGenerationAgent: 403 Request had insufficient authentication scopes. [reason: "ACCESS_TOKEN_SCOPE_INSUFFICIENT"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+metadata {
+  key: "method"
+  value: "google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent"
+}
+]
+INFO:     127.0.0.1:44824 - "POST /api/generate-test-cases HTTP/1.1" 200 OK
